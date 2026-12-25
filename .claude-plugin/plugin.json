@@ -1,0 +1,7 @@
+{
+  "name": "3d-ai-avatar",
+  "version": "1.0.0",
+  "description": "Create photoreal 3D AI avatars in Blender from start to finish: rigged human, lip-synced speech, living gaze, video, and a live web page where the avatar talks with people. With a blind-test confirmation loop and a finish line to measure against.",
+  "author": { "name": "ElmoTuisk" },
+  "keywords": ["blender", "avatar", "digital-human", "lip-sync", "webgl", "elevenlabs"]
+}

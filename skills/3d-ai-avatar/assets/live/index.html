@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Live avatar</title>
+<link rel="stylesheet" href="page.css"></head>
+<body>
+<canvas id="face" aria-label="A digital person who looks at you and speaks"></canvas>
+<p id="wait" role="status">Loading…</p>
+<main hidden>
+ <ol id="chat" aria-live="polite"></ol>
+ <form id="write"><label class="hide" for="words">Your message</label><input id="words" autocomplete="off" maxlength="400" placeholder="Write a message"><button>Send</button></form>
+ <div id="bar"><button id="call" class="main">Start talking</button><button id="link">Connect ElevenLabs</button><span id="note" role="status"></span></div>
+</main>
+<dialog id="connect"><form method="dialog"><h1>Connect your ElevenLabs agent</h1>
+ <label>Agent ID<input id="agent" autocomplete="off" spellcheck="false" placeholder="agent_…"></label>
+ <label>API key<input id="key" type="password" autocomplete="off" placeholder="Only needed for a private agent"></label>
+ <p>The key stays in the memory of the small server on this computer. It is never saved, and this page can't read it back.</p>
+ <p id="wrong" role="alert"></p>
+ <div><button id="save" class="main" value="save">Connect</button><button value="close">Cancel</button><button id="forget" value="forget" hidden>Disconnect</button></div></form></dialog>
+<script type="module" src="page.js"></script>
+</body></html>

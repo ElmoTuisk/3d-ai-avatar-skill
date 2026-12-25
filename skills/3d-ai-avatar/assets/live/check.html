@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Page against render</title>
+<style>body{margin:16px;background:#222;color:#eee;font:15px system-ui}div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}canvas,img{width:100%;display:block}</style>
+<h1>Left: the live page. Middle: the finished render. Right: difference × 4</h1><div id="d"></div><pre id="r">working…</pre>
+<script type="module">
+// The confirmation step of the live page: in the same pose it must look like the Cycles render.
+import {Avatar} from './avatar.js';import {Voice} from './audio.js';
+const c=document.createElement('canvas');c.style.cssText='position:fixed;left:0;top:0;opacity:0;pointer-events:none';document.body.append(c);
+const f=new Avatar(c,new Voice()),out=[];
+try{await f.load();const m=f.m,[x0,y0,x1,y1]=m.frame;
+for(const n of ['truth_rest','truth_talk','truth_blink']){
+ const im=new Image();im.src='avatar/'+n+'.webp';await im.decode();const w=im.naturalWidth,h=im.naturalHeight,A=m.crops.all;c.style.width=w/devicePixelRatio+'px';c.style.height=h/devicePixelRatio+'px';f.framing=()=>[(A[0]+A[2])/2,(A[1]+A[3])/2,A[3]-A[1]];
+ f.w=0;f.pose(m.core[n]);const a=document.createElement('canvas'),b=document.createElement('canvas'),g=document.createElement('canvas');for(const q of [a,b,g]){q.width=w;q.height=h;}
+ const X=a.getContext('2d',{willReadFrequently:true}),Y=b.getContext('2d',{willReadFrequently:true}),Z=g.getContext('2d');X.drawImage(c,0,0,w,h);
+ const B=await createImageBitmap(await(await fetch('avatar/background.webp')).blob()),s=Math.max(w/B.width,h/B.height)*1.002;Y.drawImage(B,w/2-B.width*s/2,h/2-B.height*s/2,B.width*s,B.height*s);Y.drawImage(im,0,0);
+ const p=X.getImageData(0,0,w,h),q=Y.getImageData(0,0,w,h),d=Z.createImageData(w,h),t=document.createElement('canvas');t.width=w;t.height=h;const T=t.getContext('2d');T.drawImage(im,0,0);const al=T.getImageData(0,0,w,h).data,S=m.crops.skin,sx=w/(A[2]-A[0]);let sum=0,k=0;
+ for(let i=0;i<w*h*4;i+=4){let e=0;for(let j=0;j<3;j++){const v=Math.abs(p.data[i+j]-q.data[i+j]);d.data[i+j]=v*4;e+=v/3;}d.data[i+3]=255;const x=(i/4)%w/sx+A[0],y=A[3]-Math.floor(i/4/w)/sx;if(al[i+3]>250&&x>S[0]&&x<S[2]&&y>S[1]&&y<S[3]){sum+=e;k++;}}
+ Z.putImageData(d,0,0);document.getElementById('d').append(a,b,g);out.push(n+': mean difference on head and neck '+(sum/k).toFixed(2)+' of 255');}
+document.getElementById('r').textContent=out.join('\n');}catch(e){document.getElementById('r').textContent='error '+e.message;console.error(e);}
+</script></html>

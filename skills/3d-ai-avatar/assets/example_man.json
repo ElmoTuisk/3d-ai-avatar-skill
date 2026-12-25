@@ -1,0 +1,43 @@
+{
+ "name": "Example_Man",
+ "seed": 7,
+ "body": {
+  "gender": 1.0,
+  "age": 0.62,
+  "muscle": 0.6,
+  "weight": 0.5,
+  "height": 0.55,
+  "proportions": 0.6,
+  "race": {"caucasian": 1.0}
+ },
+ "targets": {
+  "nose-hump-incr": 0.35,
+  "head-age-incr": 0.25,
+  "chin-prominent-incr": 0.2,
+  "r-eye-bag-incr": 0.3,
+  "l-eye-bag-incr": 0.3
+ },
+ "asymmetry": 0.35,
+ "skin": "middleage_caucasian_male",
+ "eye_color": "blue",
+ "clothes": [
+  "male_casualsuit04",
+  "shoes01"
+ ],
+ "rig": "rigify.human",
+ "skin_look": {
+  "beard_shadow": 0.25,
+  "redness": 0.55
+ },
+ "groom": {
+  "color": "brown",
+  "beard": {
+   "length_mm": 0.9,
+   "count": 9000
+  },
+  "scalp": {
+   "top_mm": 42,
+   "side_mm": 12
+  }
+ }
+}

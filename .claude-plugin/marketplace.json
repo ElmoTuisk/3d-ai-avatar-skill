@@ -1,0 +1,11 @@
+{
+  "name": "3d-ai-avatar",
+  "owner": { "name": "ElmoTuisk" },
+  "plugins": [
+    {
+      "name": "3d-ai-avatar",
+      "source": "./",
+      "description": "Create photoreal 3D AI avatars in Blender from start to finish, up to a live web page where the avatar talks with people."
+    }
+  ]
+}

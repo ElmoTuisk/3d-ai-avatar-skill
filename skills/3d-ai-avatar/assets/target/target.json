@@ -1,0 +1,45 @@
+{
+ "note": "Parts of the finish line for compare.py goal. box: left, top, right, bottom in the picture. view: name of the view that is tried first in loop.json.",
+ "parts": {
+  "face": {
+   "file": "teele-rest.jpg",
+   "box": [
+    230,
+    20,
+    1010,
+    1130
+   ],
+   "view": "front"
+  },
+  "eyes": {
+   "file": "teele-rest.jpg",
+   "box": [
+    330,
+    430,
+    860,
+    620
+   ],
+   "view": "front"
+  },
+  "mouth": {
+   "file": "teele-rest.jpg",
+   "box": [
+    430,
+    790,
+    770,
+    980
+   ],
+   "view": "front"
+  },
+  "hair": {
+   "file": "teele-rest.jpg",
+   "box": [
+    240,
+    0,
+    1010,
+    330
+   ],
+   "view": "front"
+  }
+ }
+}
